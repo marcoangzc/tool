@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>anim2pptx basic example</title>
+<style>
+  /* Plain CSS animations - nothing special for anim2pptx. */
+  @keyframes fade      { from { opacity: 0; } }
+  @keyframes slide-up  { from { opacity: 0; transform: translateY(40px); } }
+  @keyframes from-left { from { opacity: 0; transform: translateX(-80px); } }
+  @keyframes pop       { from { opacity: 0; transform: scale(.6); } }
+  @keyframes grow-bar  { from { transform: scaleX(0); } }
+  @keyframes pulse     { 50% { transform: scale(1.08); } }
+
+  .a-fade  { animation: fade .6s ease-out both; }
+  .a-up    { animation: slide-up .5s ease-out both; }
+  .a-left  { animation: from-left .5s ease-out both; }
+  .a-pop   { animation: pop .4s ease-out both; }
+  .a-bar   { animation: grow-bar 1s ease-out both; transform-origin: left center; }
+  .a-pulse { animation: pulse 1.2s ease-in-out infinite; }
+
+  body { margin: 0; background: #222; font-family: Arial, Helvetica, sans-serif; }
+  section {
+    position: relative; overflow: hidden;
+    width: 1920px; height: 1080px; box-sizing: border-box;
+    padding: 120px 160px; margin-bottom: 40px;
+    background: #fdfbf7; color: #1b1b1b;
+  }
+  h1 { font-size: 120px; margin: 0 0 40px; }
+  h2 { font-size: 80px; margin: 0 0 60px; }
+  p  { font-size: 44px; margin: 0 0 28px; }
+  .card { display: inline-block; width: 440px; height: 260px; margin-right: 40px; border-radius: 24px;
+          background: #234e70; color: #fff; padding: 40px; box-sizing: border-box; font-size: 44px; font-weight: bold; }
+  .bar-row { display: flex; align-items: center; gap: 30px; margin-bottom: 40px; font-size: 40px; }
+  .bar { height: 80px; background: #e85d4f; border-radius: 0 16px 16px 0; }
+  .badge { position: absolute; right: 160px; top: 120px; width: 220px; height: 220px; border-radius: 50%;
+           background: #f5c242; display: flex; align-items: center; justify-content: center; font-size: 48px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<section id="intro">
+  <h1 class="a-fade">Hello, anim2pptx</h1>
+  <p class="a-up" style="animation-delay:.3s">This line slides up.</p>
+  <p class="a-left" style="animation-delay:.6s">This line comes from the left.</p>
+  <div class="badge a-pop" style="animation-delay:.9s">New</div>
+</section>
+
+<section id="numbers">
+  <h2 class="a-fade">Bars grow from the left</h2>
+  <div class="bar-row"><span class="a-fade" style="animation-delay:.2s">2024</span><div class="bar a-bar" style="width:600px;animation-delay:.2s"></div></div>
+  <div class="bar-row"><span class="a-fade" style="animation-delay:.5s">2025</span><div class="bar a-bar" style="width:1100px;animation-delay:.5s"></div></div>
+  <p class="a-up" style="animation-delay:1.1s">Growth: +83%</p>
+</section>
+
+<section id="cards">
+  <h2 class="a-up">Three cards pop in</h2>
+  <div class="card a-pop" style="animation-delay:.2s">One</div><div class="card a-pop" style="animation-delay:.4s">Two</div><div class="card a-pop" style="animation-delay:.6s">Three</div>
+  <p class="a-pulse" style="margin-top:80px">This one pulses forever (a loop, so it is skipped).</p>
+</section>
+
+</body>
+</html>
