@@ -1,0 +1,6 @@
+node_modules/
+out/
+*.pptx
+!test/fixtures/*.pptx
+.DS_Store
+npm-debug.log*
