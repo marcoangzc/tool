@@ -1,0 +1,47 @@
+{
+  "name": "anim2pptx",
+  "version": "0.1.0",
+  "description": "Convert an HTML slide deck with ordinary CSS animations into a .pptx with real, editable PowerPoint animations.",
+  "type": "module",
+  "bin": {
+    "anim2pptx": "bin/anim2pptx.js"
+  },
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "example:basic": "node bin/anim2pptx.js examples/basic.html -o out/basic.pptx",
+    "example:phishing": "node bin/anim2pptx.js examples/phishing-deck/index.html -o out/phishing-deck.pptx"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "pptx",
+    "powerpoint",
+    "html",
+    "css-animation",
+    "slides",
+    "converter",
+    "cli"
+  ],
+  "author": "Ang Zi Chen",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marcoangzc/tool.git"
+  },
+  "dependencies": {
+    "dom-to-pptx": "~2.1.3",
+    "jszip": "^3.10.1",
+    "playwright": "^1.63.0"
+  }
+}
